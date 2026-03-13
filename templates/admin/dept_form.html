@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+{% block title %}{{ action }} Department — HealthCare HMS{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="fa-solid fa-building-columns me-2" style="color:var(--color-brand)"></i>{{ action }} Department</h1>
+</div>
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="hms-card">
+      <div class="hms-card-header"><h5><i class="fa-solid fa-building"></i> Department Details</h5></div>
+      <div class="hms-card-body">
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Name <span style="color:var(--color-danger)">*</span></label>
+            <input type="text" name="name" class="hms-form-control" value="{{ dept.name if dept else '' }}" required placeholder="Department name" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="hms-form-control" rows="3" placeholder="Brief description...">{{ dept.description if dept else '' }}</textarea>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Head Doctor</label>
+            <select name="head_doctor_id" class="hms-form-control">
+              <option value="">— None —</option>
+              {% for d in doctors %}
+              <option value="{{ d.doctor_id }}" {% if dept and dept.head_doctor_id == d.doctor_id %}selected{% endif %}>
+                {{ d.full_name }} ({{ d.specialization or 'General' }})
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn-hms-primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+            <a href="{{ url_for('admin.departments') }}" class="btn-hms-ghost"><i class="fa-solid fa-arrow-left"></i> Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

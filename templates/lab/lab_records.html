@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+{% block title %}Lab Records — HealthCare HMS{% endblock %}
+{% block content %}
+<div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+  <div>
+    <h1><i class="fa-solid fa-microscope me-2" style="color:var(--color-brand)"></i>Lab Records</h1>
+    <p>View and manage all patient laboratory tests</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('lab.lab_records', status='all') }}" class="btn-hms-ghost {% if status_filter=='all' %}active bg-light{% endif %}" style="padding:.3rem .9rem;font-size:.8rem;">All</a>
+    <a href="{{ url_for('lab.lab_records', status='Pending') }}" class="btn-hms-ghost {% if status_filter=='Pending' %}active bg-light{% endif %}" style="padding:.3rem .9rem;font-size:.8rem;color:var(--color-warning);border-color:var(--color-warning);">Pending</a>
+  </div>
+</div>
+
+<div class="hms-card">
+  <div class="table-responsive">
+    <table class="hms-table hms-datatable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Patient Name</th>
+          <th>Test Name</th>
+          <th>Requested By</th>
+          <th>Status</th>
+          <th>Requested Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td style="color:var(--color-muted);font-size:.85rem;">{{ r.record_id }}</td>
+          <td><strong>{{ r.patient.full_name }}</strong></td>
+          <td>{{ r.test.test_name }}</td>
+          <td style="font-size:.85rem;color:var(--color-muted)">{{ r.requesting_doctor.full_name }}</td>
+          <td><span class="badge-status {{ r.result | lower }}">{{ r.result }}</span></td>
+          <td style="font-size:.85rem;color:var(--color-muted)">{{ r.requested_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td>
+            <div class="d-flex gap-1 flex-wrap">
+              <a href="{{ url_for('lab.update_result', record_id=r.record_id) }}" class="btn-action btn-action-brand" title="Update Result">
+                <i class="fa-solid fa-pen"></i> Update
+              </a>
+              {% if current_user.role == 'Admin' %}
+              <form method="POST" action="{{ url_for('lab.delete_record', record_id=r.record_id) }}" style="display:inline;">
+                <button type="submit" class="btn-action btn-action-danger" data-confirm="Delete lab record #{{ r.record_id }}?" title="Delete Record">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

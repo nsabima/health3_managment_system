@@ -1,0 +1,130 @@
+{% extends "layout.html" %}
+{% block title %}Sign In — HealthCare HMS{% endblock %}
+
+{% block content %}
+<div class="login-page" style="margin-top: calc(-1 * var(--header-height)); padding-top: var(--header-height);">
+
+  <!-- Left Branding Panel -->
+  <div class="login-panel-left">
+    <div style="position:relative;z-index:1;">
+      <div style="width:56px;height:56px;background:rgba(255,255,255,.15);border-radius:16px;display:grid;place-items:center;font-size:1.6rem;color:#fff;margin-bottom:1.5rem;">
+        <i class="fa-solid fa-circle-h"></i>
+      </div>
+      <h1 style="color:#fff;font-size:2rem;font-weight:800;margin-bottom:.75rem;">HealthCare HMS</h1>
+      <p style="color:rgba(255,255,255,.75);line-height:1.7;max-width:360px;font-size:.95rem;">
+        A unified hospital management platform for Admins, Managers, Doctors, and Lab Managers.
+        Secure, efficient, and built for modern healthcare.
+      </p>
+      <div class="mt-4 d-flex flex-column gap-3">
+        <div class="d-flex align-items-center gap-2" style="color:rgba(255,255,255,.8);font-size:.88rem;">
+          <i class="fa-solid fa-check-circle" style="color:var(--color-accent)"></i> Role-based access control
+        </div>
+        <div class="d-flex align-items-center gap-2" style="color:rgba(255,255,255,.8);font-size:.88rem;">
+          <i class="fa-solid fa-check-circle" style="color:var(--color-accent)"></i> Real-time lab result updates
+        </div>
+        <div class="d-flex align-items-center gap-2" style="color:rgba(255,255,255,.8);font-size:.88rem;">
+          <i class="fa-solid fa-check-circle" style="color:var(--color-accent)"></i> Patient management & history
+        </div>
+        <div class="d-flex align-items-center gap-2" style="color:rgba(255,255,255,.8);font-size:.88rem;">
+          <i class="fa-solid fa-check-circle" style="color:var(--color-accent)"></i> Department & doctor management
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative circles -->
+    <div style="position:absolute;bottom:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.05);pointer-events:none;"></div>
+    <div style="position:absolute;top:60px;right:20px;width:100px;height:100px;border-radius:50%;background:rgba(245,158,11,.12);pointer-events:none;"></div>
+  </div>
+
+  <!-- Right Login Panel -->
+  <div class="login-panel-right">
+    <div class="login-card">
+      <div class="login-logo">
+        <i class="fa-solid fa-hospital-user"></i>
+      </div>
+      <h2 class="login-title">Welcome back</h2>
+      <p class="login-subtitle">Sign in to your HMS account to continue</p>
+
+      <form method="POST" action="{{ url_for('auth.login') }}" novalidate>
+        <div class="mb-4">
+          <label class="form-label" for="username">
+            <i class="fa-solid fa-user me-1" style="color:var(--color-brand)"></i> Username
+          </label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            class="hms-form-control"
+            placeholder="Enter your username"
+            required
+            autocomplete="username"
+          />
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="password">
+            <i class="fa-solid fa-lock me-1" style="color:var(--color-brand)"></i> Password
+          </label>
+          <div style="position:relative;">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="hms-form-control"
+              placeholder="Enter your password"
+              required
+              autocomplete="current-password"
+              style="padding-right:3rem;"
+            />
+            <button type="button" onclick="togglePwd()" style="position:absolute;right:.75rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--color-muted);cursor:pointer;font-size:1rem;" id="pwdToggle">
+              <i class="fa-solid fa-eye" id="pwdIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-4 d-flex align-items-center gap-2">
+          <input type="checkbox" name="remember" id="remember" class="form-check-input" style="width:1.1rem;height:1.1rem;" />
+          <label for="remember" style="font-size:.88rem;color:var(--color-muted);cursor:pointer;">Keep me signed in</label>
+        </div>
+
+        <button type="submit" class="btn-hms-primary w-100" style="justify-content:center;padding:.75rem;font-size:1rem;">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </button>
+      </form>
+
+      <!-- Demo credentials hint -->
+      <div class="mt-4 p-3" style="background:var(--color-bg);border-radius:10px;border:1px solid var(--color-border);">
+        <p style="font-size:.78rem;font-weight:700;color:var(--color-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.5rem;">
+          <i class="fa-solid fa-circle-info me-1" style="color:var(--color-brand)"></i> Demo Accounts
+        </p>
+        <div class="d-flex flex-column gap-1" style="font-size:.8rem;color:var(--color-muted);">
+          <span><code style="color:var(--color-brand)">admin</code> / admin123 — Admin</span>
+          <span><code style="color:#7c3aed">manager</code> / manager123 — Manager</span>
+          <span><code style="color:#059669">dr_smith</code> / doctor123 — Doctor</span>
+          <span><code style="color:#d97706">lab_jones</code> / lab123 — Lab Manager</span>
+        </div>
+      </div>
+
+      <p class="mt-3 text-center" style="font-size:.8rem;color:var(--color-muted);">
+        <a href="{{ url_for('main.index') }}" style="color:var(--color-brand);font-weight:600;text-decoration:none;">
+          <i class="fa-solid fa-arrow-left me-1"></i>Back to home
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+function togglePwd() {
+  const inp  = document.getElementById('password');
+  const icon = document.getElementById('pwdIcon');
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    icon.className = 'fa-solid fa-eye-slash';
+  } else {
+    inp.type = 'password';
+    icon.className = 'fa-solid fa-eye';
+  }
+}
+</script>
+{% endblock %}

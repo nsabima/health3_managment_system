@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+{% block title %}Manager Dashboard — HealthCare HMS{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="fa-solid fa-gauge-high me-2" style="color:var(--color-brand)"></i>Manager Dashboard</h1>
+  <p>Monitor doctors, departments, and hospital resources</p>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-4">
+    <div class="stat-card blue">
+      <div class="stat-icon blue"><i class="fa-solid fa-user-doctor"></i></div>
+      <div class="stat-body">
+        <div class="stat-value" data-count="{{ total_doctors }}">{{ total_doctors }}</div>
+        <div class="stat-label">Doctors</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4">
+    <div class="stat-card amber">
+      <div class="stat-icon amber"><i class="fa-solid fa-building-columns"></i></div>
+      <div class="stat-body">
+        <div class="stat-value" data-count="{{ total_depts }}">{{ total_depts }}</div>
+        <div class="stat-label">Departments</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4">
+    <div class="stat-card green">
+      <div class="stat-icon green"><i class="fa-solid fa-hospital-user"></i></div>
+      <div class="stat-body">
+        <div class="stat-value" data-count="{{ total_patients }}">{{ total_patients }}</div>
+        <div class="stat-label">Total Patients</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="hms-card h-100">
+      <div class="hms-card-header"><h5><i class="fa-solid fa-bolt"></i> Quick Actions</h5></div>
+      <div class="hms-card-body d-flex flex-column gap-2">
+        <a href="{{ url_for('manager.add_doctor') }}"  class="btn-hms-primary"><i class="fa-solid fa-user-plus"></i> Add Doctor Profile</a>
+        <a href="{{ url_for('admin.departments') }}"   class="btn-hms-ghost"><i class="fa-solid fa-building-columns"></i> View Departments</a>
+        <a href="{{ url_for('manager.doctors') }}"     class="btn-hms-ghost"><i class="fa-solid fa-list"></i> All Doctors</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="hms-card">
+      <div class="hms-card-header">
+        <h5><i class="fa-solid fa-user-doctor"></i> Recent Doctors</h5>
+        <a href="{{ url_for('manager.doctors') }}" class="btn-hms-ghost" style="padding:.3rem .9rem;font-size:.8rem;">View All</a>
+      </div>
+      <div class="table-responsive">
+        <table class="hms-table">
+          <thead><tr><th>#</th><th>Username</th><th>Specialization</th><th>Department</th><th>Actions</th></tr></thead>
+          <tbody>
+            {% for d in doctors %}
+            <tr>
+              <td style="color:var(--color-muted)">{{ d.doctor_id }}</td>
+              <td><strong>{{ d.full_name }}</strong></td>
+              <td>{{ d.specialization or '—' }}</td>
+              <td>{{ d.department.name if d.department else '<span class="text-muted">Unassigned</span>' | safe }}</td>
+              <td>
+                <a href="{{ url_for('manager.edit_doctor', doctor_id=d.doctor_id) }}" class="btn-hms-ghost" style="padding:.2rem .7rem;font-size:.78rem;">
+                  <i class="fa-solid fa-pen"></i>
+                </a>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center text-muted py-3">No doctors found.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

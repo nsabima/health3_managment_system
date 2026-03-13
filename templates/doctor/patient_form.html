@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block title %}Register Patient — HealthCare HMS{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="fa-solid fa-user-plus me-2" style="color:var(--color-brand)"></i>Register Patient</h1>
+  <p>Add a new patient to your assigned list</p>
+</div>
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="hms-card">
+      <div class="hms-card-header"><h5><i class="fa-solid fa-address-card"></i> Patient Information</h5></div>
+      <div class="hms-card-body">
+        <form method="POST">
+          <div class="row g-3">
+            <div class="col-md-12">
+              <label class="form-label">Full Name <span style="color:var(--color-danger)">*</span></label>
+              <input type="text" name="full_name" class="hms-form-control" required placeholder="John Doe" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Date of Birth</label>
+              <input type="date" name="date_of_birth" class="hms-form-control" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Gender</label>
+              <select name="gender" class="hms-form-control">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other" selected>Other</option>
+              </select>
+            </div>
+            <div class="col-md-12">
+              <label class="form-label">Phone Number</label>
+              <input type="text" name="phone" class="hms-form-control" placeholder="+1-555-0000" />
+            </div>
+            <div class="col-md-12">
+              <label class="form-label">Home Address</label>
+              <textarea name="address" class="hms-form-control" rows="3" placeholder="123 Main St..."></textarea>
+            </div>
+            <div class="col-12 mt-4 d-flex gap-2">
+              <button type="submit" class="btn-hms-primary"><i class="fa-solid fa-floppy-disk"></i> Register Patient</button>
+              <a href="{{ url_for('doctor.patients') }}" class="btn-hms-ghost"><i class="fa-solid fa-arrow-left"></i> Cancel</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

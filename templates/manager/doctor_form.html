@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+{% block title %}{{ action }} Doctor Profile — HealthCare HMS{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="fa-solid fa-user-doctor me-2" style="color:var(--color-brand)"></i>{{ action }} Doctor Profile</h1>
+</div>
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="hms-card">
+      <div class="hms-card-header"><h5><i class="fa-solid fa-id-card-clip"></i> Profile Details</h5></div>
+      <div class="hms-card-body">
+        <form method="POST">
+          {% if action == 'Add' %}
+          <div class="mb-3">
+            <label class="form-label">Select Doctor User <span style="color:var(--color-danger)">*</span></label>
+            <select name="user_id" class="hms-form-control" required>
+              <option value="">— Select a Doctor-role user —</option>
+              {% for u in eligible_users %}
+              <option value="{{ u.user_id }}">{{ u.username }}</option>
+              {% endfor %}
+            </select>
+            {% if not eligible_users %}
+            <p class="mt-1" style="font-size:.8rem;color:var(--color-danger)">No eligible Doctor users found. Add a user with role 'Doctor' first.</p>
+            {% endif %}
+          </div>
+          {% else %}
+          <div class="mb-3">
+            <label class="form-label">User</label>
+            <input type="text" class="hms-form-control" value="{{ doctor.user.username }}" disabled />
+          </div>
+          {% endif %}
+          <div class="mb-3">
+            <label class="form-label">Department</label>
+            <select name="department_id" class="hms-form-control">
+              <option value="">— Unassigned —</option>
+              {% for dept in departments %}
+              <option value="{{ dept.department_id }}" {% if doctor and doctor.department_id == dept.department_id %}selected{% endif %}>{{ dept.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Specialization</label>
+            <input type="text" name="specialization" class="hms-form-control" value="{{ doctor.specialization if doctor else '' }}" placeholder="e.g. Cardiologist" />
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Phone</label>
+            <input type="text" name="phone" class="hms-form-control" value="{{ doctor.phone if doctor else '' }}" placeholder="+1-555-0000" />
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn-hms-primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+            <a href="{{ url_for('manager.doctors') }}" class="btn-hms-ghost"><i class="fa-solid fa-arrow-left"></i> Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

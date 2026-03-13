@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block title %}Patients — HealthCare HMS{% endblock %}
+{% block content %}
+<div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+  <div>
+    <h1><i class="fa-solid fa-hospital-user me-2" style="color:var(--color-brand)"></i>My Patients</h1>
+    <p>View and manage your registered patients</p>
+  </div>
+  <a href="{{ url_for('doctor.add_patient') }}" class="btn-hms-accent">
+    <i class="fa-solid fa-user-plus"></i> Register Patient
+  </a>
+</div>
+
+<div class="hms-card">
+  <div class="table-responsive">
+    <table class="hms-table hms-datatable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Full Name</th>
+          <th>Age / DOB</th>
+          <th>Gender</th>
+          <th>Phone</th>
+          <th>Registered</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in patients %}
+        <tr>
+          <td style="color:var(--color-muted);font-size:.85rem;">{{ p.patient_id }}</td>
+          <td><strong>{{ p.full_name }}</strong></td>
+          <td style="font-size:.85rem;color:var(--color-muted)">
+            {% if p.date_of_birth %}
+              {{ p.date_of_birth.strftime('%Y-%m-%d') }}
+              ({{ ((now.date() - p.date_of_birth).days / 365.25) | int }} y/o)
+            {% else %}—{% endif %}
+          </td>
+          <td>{{ p.gender }}</td>
+          <td style="font-size:.85rem;">{{ p.phone or '—' }}</td>
+          <td style="font-size:.85rem;color:var(--color-muted)">{{ p.created_at.strftime('%b %d, %Y') if p.created_at else '—' }}</td>
+          <td>
+            <a href="{{ url_for('doctor.view_patient', patient_id=p.patient_id) }}" class="btn-hms-ghost" style="padding:.25rem .7rem;font-size:.78rem;">
+              <i class="fa-solid fa-folder-open"></i> View File
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

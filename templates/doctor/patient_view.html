@@ -1,0 +1,67 @@
+{% extends "layout.html" %}
+{% block title %}Patient File: {{ patient.full_name }} — HealthCare HMS{% endblock %}
+{% block content %}
+<div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+  <div>
+    <h1><i class="fa-solid fa-id-card-clip me-2" style="color:var(--color-brand)"></i>Patient File</h1>
+    <p>Viewing records for <strong>{{ patient.full_name }}</strong></p>
+  </div>
+  <a href="{{ url_for('doctor.patients') }}" class="btn-hms-ghost"><i class="fa-solid fa-arrow-left"></i> Back to Patients</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="hms-card h-100">
+      <div class="hms-card-header"><h5><i class="fa-solid fa-user"></i> Personal Info</h5></div>
+      <div class="hms-card-body">
+        <div style="font-size:.9rem; line-height:1.8;">
+          <div class="mb-2"><span style="color:var(--color-muted);display:inline-block;width:90px;">Name:</span> <strong style="color:var(--color-text)">{{ patient.full_name }}</strong></div>
+          <div class="mb-2"><span style="color:var(--color-muted);display:inline-block;width:90px;">DOB:</span> <strong>{{ patient.date_of_birth.strftime('%b %d, %Y') if patient.date_of_birth else '—' }}</strong></div>
+          <div class="mb-2"><span style="color:var(--color-muted);display:inline-block;width:90px;">Gender:</span> <strong>{{ patient.gender }}</strong></div>
+          <div class="mb-2"><span style="color:var(--color-muted);display:inline-block;width:90px;">Phone:</span> <strong>{{ patient.phone or '—' }}</strong></div>
+          <div class="mb-2"><span style="color:var(--color-muted);display:inline-block;width:90px;">Address:</span> <strong>{{ patient.address or '—' }}</strong></div>
+          <div class="mb-2 mt-4"><span style="color:var(--color-muted);display:inline-block;width:90px;">Registered:</span> <strong>{{ patient.created_at.strftime('%b %d, %Y') if patient.created_at else '—' }}</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="hms-card">
+      <div class="hms-card-header">
+        <h5><i class="fa-solid fa-flask"></i> Lab Records</h5>
+        <form method="POST" action="{{ url_for('doctor.add_lab_request') }}" style="display:inline;" id="quickTestForm">
+          <input type="hidden" name="patient_id" value="{{ patient.patient_id }}">
+          <a href="{{ url_for('doctor.add_lab_request') }}" class="btn-hms-primary" style="padding:.3rem .9rem;font-size:.8rem;">
+            <i class="fa-solid fa-plus"></i> Request Test
+          </a>
+        </form>
+      </div>
+      <div class="table-responsive">
+        <table class="hms-table hms-datatable">
+          <thead>
+            <tr>
+              <th>Test Name</th>
+              <th>Requested By</th>
+              <th>Status</th>
+              <th>Notes</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in lab_records %}
+            <tr>
+              <td><strong>{{ r.test.test_name }}</strong></td>
+              <td style="font-size:.85rem;color:var(--color-muted)">{{ r.requesting_doctor.full_name }}</td>
+              <td><span class="badge-status {{ r.result | lower }}">{{ r.result }}</span></td>
+              <td style="font-size:.85rem;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="{{ r.notes }}">{{ r.notes or '—' }}</td>
+              <td style="font-size:.83rem;color:var(--color-muted)">{{ r.requested_at.strftime('%b %d, %Y') }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

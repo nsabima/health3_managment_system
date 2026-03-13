@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% block title %}Request Lab Test — HealthCare HMS{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="fa-solid fa-flask me-2" style="color:var(--color-brand)"></i>Request Lab Test</h1>
+</div>
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="hms-card">
+      <div class="hms-card-header"><h5><i class="fa-solid fa-file-waveform"></i> New Test Requisition</h5></div>
+      <div class="hms-card-body">
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Select Patient <span style="color:var(--color-danger)">*</span></label>
+            <select name="patient_id" class="hms-form-control" required>
+              <option value="">— Choose one of your patients —</option>
+              {% for p in patients %}
+              <option value="{{ p.patient_id }}">{{ p.full_name }}</option>
+              {% endfor %}
+            </select>
+            {% if not patients %}
+            <p class="mt-1" style="font-size:.8rem;color:var(--color-danger)">You have no patients assigned. Register a patient first.</p>
+            {% endif %}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Select Lab Test <span style="color:var(--color-danger)">*</span></label>
+            <select name="test_id" class="hms-form-control" required>
+              <option value="">— Choose a test from catalog —</option>
+              {% for t in tests %}
+              <option value="{{ t.test_id }}">{{ t.test_name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Clinical Notes / Reason</label>
+            <textarea name="notes" class="hms-form-control" rows="4" placeholder="Brief history or reason for test..."></textarea>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn-hms-primary"><i class="fa-solid fa-paper-plane"></i> Submit Request</button>
+            <a href="{{ url_for('doctor.lab_requests') }}" class="btn-hms-ghost"><i class="fa-solid fa-arrow-left"></i> Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+{% block title %}Lab Dashboard — HealthCare HMS{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="fa-solid fa-microscope me-2" style="color:var(--color-brand)"></i>Lab Dashboard</h1>
+  <p>Manage and update patient lab test results</p>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="stat-card blue">
+      <div class="stat-icon blue"><i class="fa-solid fa-flask-vial"></i></div>
+      <div class="stat-body">
+        <div class="stat-value" data-count="{{ total_records }}">{{ total_records }}</div>
+        <div class="stat-label">Total Records</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card amber">
+      <div class="stat-icon amber"><i class="fa-solid fa-hourglass-half"></i></div>
+      <div class="stat-body">
+        <div class="stat-value" data-count="{{ pending_count }}">{{ pending_count }}</div>
+        <div class="stat-label">Pending</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card red">
+      <div class="stat-icon red"><i class="fa-solid fa-circle-exclamation"></i></div>
+      <div class="stat-body">
+        <div class="stat-value" data-count="{{ positive_count }}">{{ positive_count }}</div>
+        <div class="stat-label">Positive</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card green">
+      <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+      <div class="stat-body">
+        <div class="stat-value" data-count="{{ negative_count }}">{{ negative_count }}</div>
+        <div class="stat-label">Negative</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="hms-card h-100">
+      <div class="hms-card-header"><h5><i class="fa-solid fa-bolt"></i> Quick Filters</h5></div>
+      <div class="hms-card-body d-flex flex-column gap-2">
+        <a href="{{ url_for('lab.lab_records') }}"                           class="btn-hms-primary"><i class="fa-solid fa-list"></i> All Lab Records</a>
+        <a href="{{ url_for('lab.lab_records', status='Pending') }}"         class="btn-hms-accent"><i class="fa-solid fa-hourglass-half"></i> View Pending</a>
+        <a href="{{ url_for('lab.lab_records', status='Positive') }}"        class="btn-hms-ghost" style="color:var(--color-danger);border-color:var(--color-danger);"><i class="fa-solid fa-circle-exclamation"></i> View Positive</a>
+        <a href="{{ url_for('lab.lab_records', status='Negative') }}"        class="btn-hms-ghost" style="color:var(--color-success);border-color:var(--color-success);"><i class="fa-solid fa-circle-check"></i> View Negative</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="hms-card">
+      <div class="hms-card-header">
+        <h5><i class="fa-solid fa-clock-rotate-left"></i> Recent Lab Records</h5>
+        <a href="{{ url_for('lab.lab_records') }}" class="btn-hms-ghost" style="padding:.3rem .9rem;font-size:.8rem;">View All</a>
+      </div>
+      <div class="table-responsive">
+        <table class="hms-table">
+          <thead><tr><th>Patient</th><th>Test</th><th>Doctor</th><th>Result</th><th>Action</th></tr></thead>
+          <tbody>
+            {% for r in recent_records %}
+            <tr>
+              <td><strong>{{ r.patient.full_name }}</strong></td>
+              <td style="font-size:.85rem;">{{ r.test.test_name }}</td>
+              <td style="font-size:.83rem;color:var(--color-muted)">{{ r.requesting_doctor.full_name }}</td>
+              <td><span class="badge-status {{ r.result | lower }}">{{ r.result }}</span></td>
+              <td>
+                <a href="{{ url_for('lab.update_result', record_id=r.record_id) }}" class="btn-hms-primary" style="padding:.25rem .7rem;font-size:.78rem;">
+                  <i class="fa-solid fa-pen"></i> Update
+                </a>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center text-muted py-3">No records yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

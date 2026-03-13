@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+{% block title %}Manage Users — HealthCare HMS{% endblock %}
+{% block content %}
+<div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+  <div>
+    <h1><i class="fa-solid fa-users-gear me-2" style="color:var(--color-brand)"></i>Manage Users</h1>
+    <p>Create, edit, and manage system user accounts</p>
+  </div>
+  <a href="{{ url_for('admin.add_user') }}" class="btn-hms-accent">
+    <i class="fa-solid fa-user-plus"></i> Add User
+  </a>
+</div>
+
+<div class="hms-card">
+  <div class="table-responsive">
+    <table class="hms-table hms-datatable" id="usersTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td style="color:var(--color-muted)">{{ u.user_id }}</td>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <div style="width:34px;height:34px;border-radius:50%;background:var(--color-brand);color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:700;flex-shrink:0;">
+                {{ u.username[0].upper() }}
+              </div>
+              <strong>{{ u.username }}</strong>
+            </div>
+          </td>
+          <td><span class="badge-role {{ u.role | lower }}">{{ u.role }}</span></td>
+          <td><span class="badge-status {{ u.status | lower }}">{{ u.status }}</span></td>
+          <td style="font-size:.83rem;color:var(--color-muted)">{{ u.created_at.strftime('%b %d, %Y') if u.created_at else '—' }}</td>
+          <td>
+            <div class="d-flex gap-1 flex-wrap">
+              <a href="{{ url_for('admin.edit_user', user_id=u.user_id) }}" class="btn-action btn-action-brand" title="Edit">
+                <i class="fa-solid fa-pen"></i>
+              </a>
+              <form method="POST" action="{{ url_for('admin.toggle_user', user_id=u.user_id) }}" style="display:inline;">
+                <button type="submit" class="btn-action {{ 'btn-action-danger' if u.status == 'Active' else 'btn-action-success' }}" title="{{ 'Deactivate' if u.status=='Active' else 'Activate' }}">
+                  <i class="fa-solid fa-{% if u.status=='Active' %}ban{% else %}check{% endif %}"></i>
+                </button>
+              </form>
+              <form method="POST" action="{{ url_for('admin.delete_user', user_id=u.user_id) }}" style="display:inline;">
+                <button type="submit" class="btn-action btn-action-danger" data-confirm="Delete user '{{ u.username }}'? This cannot be undone." title="Delete">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block title %}{{ action }} User — HealthCare HMS{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="fa-solid fa-user-pen me-2" style="color:var(--color-brand)"></i>{{ action }} User</h1>
+  <p>{{ 'Create a new system user account' if action == 'Add' else 'Update the user account details' }}</p>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="hms-card">
+      <div class="hms-card-header">
+        <h5><i class="fa-solid fa-id-card"></i> User Details</h5>
+      </div>
+      <div class="hms-card-body">
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Username <span style="color:var(--color-danger)">*</span></label>
+            <input type="text" name="username" class="hms-form-control" value="{{ user.username if user else '' }}" required placeholder="Enter username" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password {% if user %}<span style="font-size:.8rem;color:var(--color-muted)">(leave blank to keep current)</span>{% else %}<span style="color:var(--color-danger)">*</span>{% endif %}</label>
+            <input type="password" name="password" class="hms-form-control" {% if not user %}required{% endif %} placeholder="Enter password" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Role <span style="color:var(--color-danger)">*</span></label>
+            <select name="role" class="hms-form-control" required>
+              {% for r in ['Admin','Manager','Doctor','Lab_Manager'] %}
+              <option value="{{ r }}" {% if user and user.role == r %}selected{% endif %}>{{ r }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Status</label>
+            <select name="status" class="hms-form-control">
+              <option value="Active"   {% if not user or user.status == 'Active'   %}selected{% endif %}>Active</option>
+              <option value="Inactive" {% if user and user.status == 'Inactive' %}selected{% endif %}>Inactive</option>
+            </select>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn-hms-primary">
+              <i class="fa-solid fa-floppy-disk"></i> {{ action }} User
+            </button>
+            <a href="{{ url_for('admin.users') }}" class="btn-hms-ghost">
+              <i class="fa-solid fa-arrow-left"></i> Cancel
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

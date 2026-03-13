@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% block title %}Update Lab Result — HealthCare HMS{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="fa-solid fa-flask-vial me-2" style="color:var(--color-brand)"></i>Update Lab Result</h1>
+</div>
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="hms-card mb-4">
+      <div class="hms-card-header"><h5><i class="fa-solid fa-circle-info"></i> Requisition Details</h5></div>
+      <div class="hms-card-body" style="font-size:.9rem; line-height:1.7;">
+        <div><span style="color:var(--color-muted);display:inline-block;width:120px;">Record ID:</span> <strong>#{{ record.record_id }}</strong></div>
+        <div><span style="color:var(--color-muted);display:inline-block;width:120px;">Patient:</span> <strong>{{ record.patient.full_name }}</strong></div>
+        <div><span style="color:var(--color-muted);display:inline-block;width:120px;">Test Requested:</span> <strong>{{ record.test.test_name }}</strong></div>
+        <div><span style="color:var(--color-muted);display:inline-block;width:120px;">Requested By:</span> <strong>{{ record.requesting_doctor.full_name }}</strong></div>
+        <div><span style="color:var(--color-muted);display:inline-block;width:120px;">Current Status:</span> <span class="badge-status {{ record.result | lower }}">{{ record.result }}</span></div>
+        <div class="mt-2 text-muted" style="font-size:.8rem;">Tested requested on {{ record.requested_at.strftime('%Y-%m-%d %H:%M') }}</div>
+      </div>
+    </div>
+
+    <div class="hms-card">
+      <div class="hms-card-header"><h5><i class="fa-solid fa-pen-to-square"></i> Enter Results</h5></div>
+      <div class="hms-card-body">
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Result Status <span style="color:var(--color-danger)">*</span></label>
+            <select name="result" class="hms-form-control" required>
+              <option value="Pending"  {% if record.result == 'Pending' %}selected{% endif %}>Pending</option>
+              <option value="Positive" {% if record.result == 'Positive' %}selected{% endif %}>Positive</option>
+              <option value="Negative" {% if record.result == 'Negative' %}selected{% endif %}>Negative</option>
+            </select>
+            <div class="mt-1" style="font-size:.78rem;color:var(--color-muted)">Normal range for this test: <strong>{{ record.test.normal_range or 'N/A' }}</strong></div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Analyst Notes / Findings</label>
+            <textarea name="notes" class="hms-form-control" rows="4" placeholder="Enter detailed findings, measurements, or anomalies...">{{ record.notes or '' }}</textarea>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn-hms-primary"><i class="fa-solid fa-floppy-disk"></i> Update Result</button>
+            <a href="{{ url_for('lab.lab_records') }}" class="btn-hms-ghost"><i class="fa-solid fa-arrow-left"></i> Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

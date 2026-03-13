@@ -1,0 +1,94 @@
+{% extends "layout.html" %}
+{% block title %}Admin Dashboard — HealthCare HMS{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="fa-solid fa-gauge-high me-2" style="color:var(--color-brand)"></i>Admin Dashboard</h1>
+  <p>System overview — all modules at a glance</p>
+</div>
+
+<!-- Stat Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="stat-card blue">
+      <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+      <div class="stat-body">
+        <div class="stat-value" data-count="{{ total_users }}">{{ total_users }}</div>
+        <div class="stat-label">Total Users</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card amber">
+      <div class="stat-icon amber"><i class="fa-solid fa-building-columns"></i></div>
+      <div class="stat-body">
+        <div class="stat-value" data-count="{{ total_depts }}">{{ total_depts }}</div>
+        <div class="stat-label">Departments</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card green">
+      <div class="stat-icon green"><i class="fa-solid fa-hospital-user"></i></div>
+      <div class="stat-body">
+        <div class="stat-value" data-count="{{ total_patients }}">{{ total_patients }}</div>
+        <div class="stat-label">Patients</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card red">
+      <div class="stat-icon red"><i class="fa-solid fa-flask"></i></div>
+      <div class="stat-body">
+        <div class="stat-value" data-count="{{ total_labs }}">{{ total_labs }}</div>
+        <div class="stat-label">Lab Records</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Actions + Recent Users -->
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="hms-card h-100">
+      <div class="hms-card-header">
+        <h5><i class="fa-solid fa-bolt"></i> Quick Actions</h5>
+      </div>
+      <div class="hms-card-body d-flex flex-column gap-2">
+        <a href="{{ url_for('admin.add_user') }}"       class="btn-hms-primary"><i class="fa-solid fa-user-plus"></i> Add New User</a>
+        <a href="{{ url_for('admin.add_department') }}" class="btn-hms-ghost"><i class="fa-solid fa-plus"></i> New Department</a>
+        <a href="{{ url_for('admin.users') }}"          class="btn-hms-ghost"><i class="fa-solid fa-users-gear"></i> Manage All Users</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="hms-card">
+      <div class="hms-card-header">
+        <h5><i class="fa-solid fa-clock-rotate-left"></i> Recent Users</h5>
+        <a href="{{ url_for('admin.users') }}" class="btn-hms-ghost" style="padding:.3rem .9rem;font-size:.8rem;">View All</a>
+      </div>
+      <div class="table-responsive">
+        <table class="hms-table">
+          <thead><tr><th>#</th><th>Username</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            {% for u in recent_users %}
+            <tr>
+              <td style="color:var(--color-muted)">{{ u.user_id }}</td>
+              <td><strong>{{ u.username }}</strong></td>
+              <td><span class="badge-role {{ u.role | lower }}">{{ u.role }}</span></td>
+              <td><span class="badge-status {{ u.status | lower }}">{{ u.status }}</span></td>
+              <td>
+                <a href="{{ url_for('admin.edit_user', user_id=u.user_id) }}" class="btn-hms-ghost" style="padding:.2rem .7rem;font-size:.78rem;">
+                  <i class="fa-solid fa-pen"></i>
+                </a>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center text-muted py-3">No users found.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% block title %}Departments — HealthCare HMS{% endblock %}
+{% block content %}
+<div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+  <div>
+    <h1><i class="fa-solid fa-building-columns me-2" style="color:var(--color-brand)"></i>Departments</h1>
+    <p>Manage hospital departments and their heads</p>
+  </div>
+  {% if current_user.role == 'Admin' %}
+  <a href="{{ url_for('admin.add_department') }}" class="btn-hms-accent">
+    <i class="fa-solid fa-plus"></i> Add Department
+  </a>
+  {% endif %}
+</div>
+
+<div class="hms-card">
+  <div class="table-responsive">
+    <table class="hms-table hms-datatable">
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Description</th><th>Head Doctor</th><th>Doctors</th>{% if current_user.role=='Admin' %}<th>Actions</th>{% endif %}</tr>
+      </thead>
+      <tbody>
+        {% for d in departments %}
+        <tr>
+          <td style="color:var(--color-muted)">{{ d.department_id }}</td>
+          <td><strong>{{ d.name }}</strong></td>
+          <td style="font-size:.85rem;color:var(--color-muted)">{{ d.description or '—' }}</td>
+          <td>{{ d.head.full_name if d.head else '<span class="text-muted">—</span>' | safe }}</td>
+          <td>
+            <span class="badge-role admin">{{ d.doctors | length }}</span>
+          </td>
+          {% if current_user.role == 'Admin' %}
+          <td>
+            <div class="d-flex gap-1">
+              <a href="{{ url_for('admin.edit_department', dept_id=d.department_id) }}" class="btn-hms-ghost" style="padding:.25rem .7rem;font-size:.78rem;">
+                <i class="fa-solid fa-pen"></i>
+              </a>
+              <form method="POST" action="{{ url_for('admin.delete_department', dept_id=d.department_id) }}" style="display:inline">
+                <button type="submit" class="btn-hms-ghost" style="padding:.25rem .7rem;font-size:.78rem;color:var(--color-danger);border-color:var(--color-danger);" data-confirm="Delete department '{{ d.name }}'?">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </form>
+            </div>
+          </td>
+          {% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

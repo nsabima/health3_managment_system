@@ -1,0 +1,127 @@
+{% extends "layout.html" %}
+{% block title %}HealthCare HMS — Modern Hospital Management{% endblock %}
+{% block meta_desc %}A complete, modern hospital management system for efficient healthcare administration.{% endblock %}
+
+{% block content %}
+<!-- ── Hero Section ─────────────────────────────────────────── -->
+<section class="hero-section">
+  <div class="container position-relative">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <div class="hero-badge">
+          <i class="fa-solid fa-shield-heart"></i>
+          Trusted Hospital Management Platform
+        </div>
+        <h1 class="hero-title">
+          Smarter Healthcare<br>
+          <span class="accent-text">Management</span> Starts Here
+        </h1>
+        <p class="hero-desc">
+          A unified platform for Admins, Managers, Doctors, and Lab Managers.
+          Streamline patient care, lab workflows, and hospital operations — all in one place.
+        </p>
+        <div class="hero-cta-group">
+          <a href="{{ url_for('auth.login') }}" class="btn-hms-accent" style="font-size:1rem;padding:.7rem 2rem;">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In to HMS
+          </a>
+          <a href="#features" class="btn-hms-ghost" style="color:#fff;border-color:rgba(255,255,255,.4);font-size:1rem;padding:.7rem 1.6rem;">
+            <i class="fa-solid fa-arrow-down"></i> Learn More
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="floating-card">
+              <div class="fcard-icon"><i class="fa-solid fa-hospital-user"></i></div>
+              <div class="fcard-value">1,200+</div>
+              <div class="fcard-label">Patients Managed</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="floating-card">
+              <div class="fcard-icon"><i class="fa-solid fa-user-doctor"></i></div>
+              <div class="fcard-value">48</div>
+              <div class="fcard-label">Active Doctors</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="floating-card">
+              <div class="fcard-icon"><i class="fa-solid fa-flask-vial"></i></div>
+              <div class="fcard-value">3,800+</div>
+              <div class="fcard-label">Lab Tests Processed</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="floating-card">
+              <div class="fcard-icon"><i class="fa-solid fa-building-columns"></i></div>
+              <div class="fcard-value">12</div>
+              <div class="fcard-label">Departments</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features Section ──────────────────────────────────────── -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="badge-role admin" style="font-size:.85rem;padding:.4rem 1.1rem;">Core Modules</span>
+      <h2 class="mt-3 fw-800" style="font-size:2rem;font-weight:800;color:var(--color-text)">
+        Everything Your Hospital Needs
+      </h2>
+      <p class="text-muted mx-auto mt-2" style="max-width:520px;font-size:.95rem;">
+        Four powerful, role-specific modules designed for the way healthcare teams actually work.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3 class="feature-title">Admin Control</h3>
+          <p class="feature-desc">Full system control — manage users, roles, departments, and system-wide configuration.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:linear-gradient(135deg,#7c3aed,#9f6ef0)"><i class="fa-solid fa-chart-line"></i></div>
+          <h3 class="feature-title">Manager Hub</h3>
+          <p class="feature-desc">Assign doctors to departments, monitor performance, and coordinate hospital resources.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:linear-gradient(135deg,#059669,#34d399)"><i class="fa-solid fa-stethoscope"></i></div>
+          <h3 class="feature-title">Doctor Portal</h3>
+          <p class="feature-desc">Register and manage patients, order lab tests, and track results — all from one dashboard.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:linear-gradient(135deg,#d97706,#fbbf24)"><i class="fa-solid fa-microscope"></i></div>
+          <h3 class="feature-title">Lab Dashboard</h3>
+          <p class="feature-desc">View pending tests, update results in real time, and keep doctors informed instantly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA Banner ─────────────────────────────────────────────── -->
+<section style="background:var(--color-brand);padding:4rem 0;">
+  <div class="container text-center text-white">
+    <h2 style="font-size:1.9rem;font-weight:800;">Ready to streamline your hospital?</h2>
+    <p style="opacity:.8;max-width:500px;margin:.75rem auto 1.8rem;">
+      Sign in to access your personalized dashboard. Your role, your tools.
+    </p>
+    <a href="{{ url_for('auth.login') }}" class="btn-hms-accent" style="font-size:1rem;padding:.75rem 2.2rem;">
+      <i class="fa-solid fa-right-to-bracket"></i> Access Your Dashboard
+    </a>
+  </div>
+</section>
+{% endblock %}

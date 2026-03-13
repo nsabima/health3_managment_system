@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+{% block title %}Lab Requests — HealthCare HMS{% endblock %}
+{% block content %}
+<div class="page-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+  <div>
+    <h1><i class="fa-solid fa-flask me-2" style="color:var(--color-brand)"></i>My Lab Requests</h1>
+    <p>Track all laboratory tests you have requested</p>
+  </div>
+  <a href="{{ url_for('doctor.add_lab_request') }}" class="btn-hms-accent">
+    <i class="fa-solid fa-plus"></i> Request New Test
+  </a>
+</div>
+
+<div class="hms-card">
+  <div class="table-responsive">
+    <table class="hms-table hms-datatable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Patient Name</th>
+          <th>Test Name</th>
+          <th>Result Status</th>
+          <th>Notes / Findings</th>
+          <th>Requested Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td style="color:var(--color-muted);font-size:.85rem;">{{ r.record_id }}</td>
+          <td><strong>{{ r.patient.full_name }}</strong></td>
+          <td>{{ r.test.test_name }}</td>
+          <td><span class="badge-status {{ r.result | lower }}">{{ r.result }}</span></td>
+          <td style="font-size:.85rem;">{{ r.notes or '<span class="text-muted">—</span>' | safe }}</td>
+          <td style="font-size:.85rem;color:var(--color-muted)">{{ r.requested_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td>
+            {% if r.result == 'Pending' %}
+            <form method="POST" action="{{ url_for('doctor.cancel_lab_request', record_id=r.record_id) }}" style="display:inline;">
+              <button type="submit" class="btn-action btn-action-danger" data-confirm="Cancel this lab request?" title="Cancel Request">
+                <i class="fa-solid fa-xmark"></i> Cancel
+              </button>
+            </form>
+            {% else %}
+            <span class="text-muted small">No actions</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
